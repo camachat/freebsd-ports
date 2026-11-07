@@ -1,0 +1,11 @@
+--- doc/meson.build.orig	2026-08-09 14:45:24 UTC
++++ doc/meson.build
+@@ -79,7 +79,7 @@ if makeinfo.found()
+             command: [
+                 makeinfo,
+                 '--no-split',
+-                '--no-headers',
++#                '--no-headers',
+                 meson.current_build_dir() / f_texi,
+                 '-o',
+                 '@OUTPUT0@',
