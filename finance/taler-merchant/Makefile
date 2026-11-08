@@ -1,42 +1,44 @@
 PORTNAME=	taler-merchant
-DISTVERSION=	1.5.9
-PORTREVISION=	1
+DISTVERSION=	1.6.16
 CATEGORIES=	finance
-MASTER_SITES=	http://ftpmirror.gnu.org/taler/
+MASTER_SITES=	GNU/taler
 
 MAINTAINER=	adridg@FreeBSD.org
 COMMENT=	Privacy-preserving distributed payment system (merchant components)
-WWW=		https://www.taler.net/en/index.html
+WWW=		https://www.taler.net/en/
 
-LICENSE=	GPLv3
-LICENSE_FILE_GPLv3=	${WRKSRC}/COPYING
+LICENSE=	AGPLv3+ GPLv3+ LGPL21
+LICENSE_COMB=	multi
+LICENSE_FILE_AGPLv3+ =	${WRKSRC}/COPYING.AGPL
+LICENSE_FILE_GPLv3+ =	${WRKSRC}/COPYING.GPL
+LICENSE_FILE_LGPL21=	${WRKSRC}/COPYING.LGPL
 
-LIB_DEPENDS=	libgnunetpq.so:net/gnunet \
-		libtalerutil.so:finance/taler-exchange \
+BUILD_DEPENDS=	makeinfo:print/texinfo
+LIB_DEPENDS=	libcurl.so:ftp/curl \
+		libdonau.so:finance/donau \
+		libgcrypt.so:security/libgcrypt \
+		libgnunetpq.so:net/gnunet \
+		libgpg-error.so:security/libgpg-error \
 		libjansson.so:devel/jansson \
 		libltdl.so:devel/libltdl \
-		libcurl.so:ftp/curl \
+		libmicrohttpd.so:www/libmicrohttpd \
 		libqrencode.so:graphics/libqrencode \
-		libgcrypt.so:security/libgcrypt \
-		libgpg-error.so:security/libgpg-error \
-		libmicrohttpd.so:www/libmicrohttpd
+		libtalerutil.so:finance/taler-exchange
 
-EXTRACT_SUFX=	.tar.gz
-USES=		compiler:c11 cpe gettext-runtime libtool pgsql pkgconfig \
-		shebangfix tar
-
+USES=		compiler:c11 cpe gettext-runtime meson pgsql pkgconfig shebangfix
 CPE_VENDOR=	gnu
+USE_LDCONFIG=	yes
 
-GNU_CONFIGURE=	yes
-CONFIGURE_ENV=	LIBRARY_PATH=${PREFIX}/lib
-CONFIGURE_ARGS=	--with-gnunet=${PREFIX} \
-		--with-microhttpd=${PREFIX}
+SHEBANG_FILES=	contrib/bump \
+		contrib/taler-merchant-dbconfig \
+		contrib/uncrustify_precommit \
+		debian/taler-merchant.postinst \
+		src/backend/taler-merchant-* \
+		src/merchant-tools/taler-merchant-*
+SHEBANG_GLOB=	*.bash *.py *.sh
 
-CFLAGS+=	-I${PREFIX}
-LDFLAGS+=	-L${PREFIX} -pthread
+LDFLAGS+=	-pthread
 
-SHEBANG_FILES=	contrib/taler-merchant-dbconfig \
-		src/backend/taler-merchant-report-generator-email \
-		src/backend/taler-merchant-report-generator-file
+INFO=		taler-merchant
 
 .include <bsd.port.mk>

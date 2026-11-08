@@ -23,6 +23,7 @@
     SUBDIR += beanie
     SUBDIR += beanquery
     SUBDIR += chiapos
+    SUBDIR += donau
     SUBDIR += electrs
     SUBDIR += electrum
     SUBDIR += expense
