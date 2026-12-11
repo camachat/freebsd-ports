@@ -1,0 +1,27 @@
+--- Makefile.orig	2026-07-22 06:04:01 UTC
++++ Makefile
+@@ -1,5 +1,5 @@
+ cc_cmd   = c++
+-cflags   = -O2 -Wall -Wunused -lpthread $(shell fltk-config --use-images --cxxflags --ldflags) --std=c++11 \
++cflags   = $(CXXFLAGS) -Wall -Wunused -lpthread $(shell fltk-config --use-images --cxxflags --ldflags) --std=c++11 \
+   -finline-functions -Wunused-variable -Wunused-function -Wpedantic
+ dbg_flgs = -g -O0
+ bindir   = /usr/local/bin
+@@ -9,6 +9,8 @@ pkgconf  = $(shell command -v pkg-config)
+ libvnc   = $(shell pkg-config --cflags --libs libvncclient libvncserver)
+ osname   = $(shell uname -s)
+ 
++all: spiritvnc-fltk
++
+ # make teh thing
+ spiritvnc-fltk:
+ 	@echo "Building on '$(osname)'"
+@@ -43,7 +45,7 @@ clean::
+ 	rm -f $(target)
+ 
+ install:
+-	install -c -s -o root -m 555 $(target) $(bindir)
++	$(BSD_INSTALL_PROGRAM) $(target) $(DESTDIR)$(PREFIX)/bin/spiritvnc
+ 	@echo
+ 
+ uninstall:

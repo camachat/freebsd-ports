@@ -1,0 +1,26 @@
+--- chrome/browser/BUILD.gn.orig	2026-12-09 13:05:12 UTC
++++ chrome/browser/BUILD.gn
+@@ -2186,6 +2186,10 @@ source_set("core") {
+ 
+   if (is_chrome_for_testing) {
+     deps += [ "//chrome/browser/chrome_for_testing:browser" ]
++  } else if (!is_apple) {
++    # This is already handled above in the CfT config and isn't needed on
++    # Apple's platforms (which use a platform-specific hyphenation engine).
++    deps += [ "//third_party/hyphenation-patterns:bundle_hyphen_data" ]
+   }
+ 
+   if (safe_browsing_mode == 1) {
+@@ -4195,12 +4199,6 @@ source_set("browser") {
+   }
+   if (is_chrome_for_testing) {
+     deps += [ "//chrome/browser/chrome_for_testing" ]
+-  }
+-
+-  # This is already handled above in the CfT config and isn't needed on
+-  # Apple's platforms (which use a platform-specific hyphenation engine).
+-  if (!is_chrome_for_testing && !is_apple) {
+-    deps += [ "//third_party/hyphenation-patterns:bundle_hyphen_data" ]
+   }
+ 
+   if (enable_rlz) {

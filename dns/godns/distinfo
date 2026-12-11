@@ -1,0 +1,7 @@
+TIMESTAMP = 1796327160
+SHA256 (go/dns_godns/TimothyYe-godns-v3.4.7_GH0/go.mod) = 68a939db8f98a3a9e8bdfe6469561a4cc0521e22bcdc1c4c96c2a06c7c92de2e
+SIZE (go/dns_godns/TimothyYe-godns-v3.4.7_GH0/go.mod) = 1822
+SHA256 (go/dns_godns/TimothyYe-godns-v3.4.7_GH0/godns-web-v3.4.7.zip) = 6f8363b33c8e41290262a592b57b0bc1505e4aee26fd579b70436d5cf5889390
+SIZE (go/dns_godns/TimothyYe-godns-v3.4.7_GH0/godns-web-v3.4.7.zip) = 369942
+SHA256 (go/dns_godns/TimothyYe-godns-v3.4.7_GH0/TimothyYe-godns-v3.4.7_GH0.tar.gz) = 8eee3dab5c894ac42aaf3797508c889f7d2f431778a58ceeb7b13cf41eafc1f3
+SIZE (go/dns_godns/TimothyYe-godns-v3.4.7_GH0/TimothyYe-godns-v3.4.7_GH0.tar.gz) = 892013

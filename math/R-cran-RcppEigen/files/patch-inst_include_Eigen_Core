@@ -1,0 +1,11 @@
+--- inst/include/Eigen/Core.orig	2026-06-06 13:14:59 UTC
++++ inst/include/Eigen/Core
+@@ -251,7 +251,7 @@ using std::ptrdiff_t;
+ #include "src/Core/arch/SSE/Complex.h"
+ #endif
+ 
+-#if defined(EIGEN_VECTORIZE_ALTIVEC) || defined(EIGEN_VECTORIZE_VSX)
++#if defined(EIGEN_VECTORIZE_VSX)
+ #include "src/Core/arch/AltiVec/PacketMath.h"
+ #include "src/Core/arch/AltiVec/TypeCasting.h"
+ #include "src/Core/arch/AltiVec/MathFunctions.h"

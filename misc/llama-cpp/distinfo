@@ -1,0 +1,7 @@
+TIMESTAMP = 1797019120
+SHA256 (llama-cpp-13171/dist.tar.gz) = 8525cdeb1f53da0e4169c08741d1681771071531cfc8381f3080fae7a045b03c
+SIZE (llama-cpp-13171/dist.tar.gz) = 2751755
+SHA256 (llama-cpp-13171/dist.tar.gz.sha256) = bb09e4800b2199ce0ac56a590386d241d7dac9a53ee06880a45817fe8bbfddea
+SIZE (llama-cpp-13171/dist.tar.gz.sha256) = 78
+SHA256 (llama-cpp-13171/ggml-org-llama.cpp-b13171_GH0.tar.gz) = 87436fb8d5c089eb4949cb6cc5374108dfb30617b9f57cf4f886295cc4133499
+SIZE (llama-cpp-13171/ggml-org-llama.cpp-b13171_GH0.tar.gz) = 40689219

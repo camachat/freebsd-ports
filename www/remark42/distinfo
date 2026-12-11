@@ -1,0 +1,7 @@
+TIMESTAMP = 1796793808
+SHA256 (umputun-remark42-v1.19.0_GH0.tar.gz) = 433f19abee8050f9b599ddd8870dc5e47961fa94b2687774e1d3bc9be1d647ef
+SIZE (umputun-remark42-v1.19.0_GH0.tar.gz) = 8174121
+SHA256 (evanw-esbuild-v0.28.2_GH0.tar.gz) = 300162f899361d9f0263065f8728ef9086dcfc1a3d36bcbc4e0abe5de9c58bf8
+SIZE (evanw-esbuild-v0.28.2_GH0.tar.gz) = 2008796
+SHA256 (golang-sys-v0.50.0_GH0.tar.gz) = e2a7694576c0f296f3f63dcdf119e74be57fda364a85d938f5d55affa5a641b8
+SIZE (golang-sys-v0.50.0_GH0.tar.gz) = 1577839

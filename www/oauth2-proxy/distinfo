@@ -1,0 +1,5 @@
+TIMESTAMP = 1795978598
+SHA256 (go/www_oauth2-proxy/oauth2-proxy-oauth2-proxy-v7.15.6_GH0/go.mod) = ad02422986420ef4ffd6edfc19c0f89e1d01cda9ff5d66f6afa5944d23a5a673
+SIZE (go/www_oauth2-proxy/oauth2-proxy-oauth2-proxy-v7.15.6_GH0/go.mod) = 3394
+SHA256 (go/www_oauth2-proxy/oauth2-proxy-oauth2-proxy-v7.15.6_GH0/oauth2-proxy-oauth2-proxy-v7.15.6_GH0.tar.gz) = 7a24bf731e10d5db9149d7186576bc1286c5d084d3a9536ebece2e53b341b8a9
+SIZE (go/www_oauth2-proxy/oauth2-proxy-oauth2-proxy-v7.15.6_GH0/oauth2-proxy-oauth2-proxy-v7.15.6_GH0.tar.gz) = 1859000

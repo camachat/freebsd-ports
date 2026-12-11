@@ -1,0 +1,30 @@
+PORTNAME=	drm-kmod
+PORTVERSION=	20261208
+CATEGORIES=	graphics
+
+MAINTAINER=	x11@FreeBSD.org
+COMMENT=	Direct Rendering Manager (DRM) GPU drivers metaport
+WWW=		https://github.com/freebsd/drm-kmod
+
+USES=		metaport
+
+RUN_DEPENDS=	gpu-firmware-kmod>=20220511:graphics/gpu-firmware-kmod
+
+.include <bsd.port.options.mk>
+
+.if ${OPSYS} != FreeBSD
+IGNORE=		not supported on anything but FreeBSD (missing linuxkpi functionality)
+.else
+.  if ${OSVERSION} >= 1500509 && ${ARCH} == amd64
+RUN_DEPENDS+=	drm-612-kmod>=0:graphics/drm-612-kmod
+_DRM_ARCHS=	amd64
+.  elif ${ARCH} == amd64
+RUN_DEPENDS+=	drm-515-kmod>=0:graphics/drm-515-kmod
+_DRM_ARCHS=	amd64
+.  endif
+.  if !defined(_DRM_ARCHS) || ! ${_DRM_ARCHS:M${ARCH}}
+IGNORE=		not supported for this configuration
+.  endif
+.endif
+
+.include <bsd.port.mk>

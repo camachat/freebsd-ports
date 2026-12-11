@@ -1,0 +1,6 @@
+Dua is a command-line tool for viewing the usage of disk space in
+a given directory on the terminal, or with an interactive mode for
+easy navigation.
+
+It's parallel by default and noticeably faster and more powerful than
+du(1).

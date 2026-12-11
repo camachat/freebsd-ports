@@ -1,0 +1,55 @@
+--- Makefile.orig	2026-10-28 22:47:22 UTC
++++ Makefile
+@@ -100,20 +100,20 @@ ifeq ($(and $(ROCKSDB_RECURSIVE_MAKE_SAME_CONFIG),$(wi
+ # non-atomically and a concurrent reader could catch it mid-write ("missing
+ # separator"). Requires an existing make_config.mk, so a normal build still detects.
+ ifeq ($(and $(ROCKSDB_RECURSIVE_MAKE_SAME_CONFIG),$(wildcard make_config.mk)),)
+-dummy := $(shell (export ROCKSDB_ROOT="$(CURDIR)"; \
+-                  export CXXFLAGS="$(EXTRA_CXXFLAGS)"; \
+-                  export LDFLAGS="$(EXTRA_LDFLAGS)"; \
+-                  export COMPILE_WITH_ASAN="$(COMPILE_WITH_ASAN)"; \
+-                  export COMPILE_WITH_TSAN="$(COMPILE_WITH_TSAN)"; \
+-                  export COMPILE_WITH_UBSAN="$(COMPILE_WITH_UBSAN)"; \
+-                  export PORTABLE="$(PORTABLE)"; \
+-                  export ROCKSDB_NO_FBCODE="$(ROCKSDB_NO_FBCODE)"; \
+-                  export USE_CLANG="$(USE_CLANG)"; \
+-                  export LIB_MODE="$(LIB_MODE)"; \
+-		  export ROCKSDB_CXX_STANDARD="$(ROCKSDB_CXX_STANDARD)"; \
+-		  export USE_FOLLY="$(USE_FOLLY)"; \
+-		  export USE_FOLLY_LITE="$(USE_FOLLY_LITE)"; \
+-                  "$(CURDIR)/build_tools/build_detect_platform" "$(CURDIR)/make_config.mk" $(if $(ROCKSDB_RECURSIVE_MAKE_SAME_CONFIG),2>/dev/null)))
++#dummy := $(shell (export ROCKSDB_ROOT="$(CURDIR)"; \
++#                  export CXXFLAGS="$(EXTRA_CXXFLAGS)"; \
++#                  export LDFLAGS="$(EXTRA_LDFLAGS)"; \
++#                  export COMPILE_WITH_ASAN="$(COMPILE_WITH_ASAN)"; \
++#                  export COMPILE_WITH_TSAN="$(COMPILE_WITH_TSAN)"; \
++#                  export COMPILE_WITH_UBSAN="$(COMPILE_WITH_UBSAN)"; \
++#                  export PORTABLE="$(PORTABLE)"; \
++#                  export ROCKSDB_NO_FBCODE="$(ROCKSDB_NO_FBCODE)"; \
++#                  export USE_CLANG="$(USE_CLANG)"; \
++#                  export LIB_MODE="$(LIB_MODE)"; \
++#		  export ROCKSDB_CXX_STANDARD="$(ROCKSDB_CXX_STANDARD)"; \
++#		  export USE_FOLLY="$(USE_FOLLY)"; \
++#		  export USE_FOLLY_LITE="$(USE_FOLLY_LITE)"; \
++#                  "$(CURDIR)/build_tools/build_detect_platform" "$(CURDIR)/make_config.mk" $(if $(ROCKSDB_RECURSIVE_MAKE_SAME_CONFIG),2>/dev/null)))
+ endif
+ # this file (generated above, or reused when skipped) sets build flags and sources
+ include make_config.mk
+@@ -475,7 +475,7 @@ GTEST_DIR = third-party/gtest-1.8.1/fused-src
+ 
+ GTEST_DIR = third-party/gtest-1.8.1/fused-src
+ # AIX: pre-defined system headers are surrounded by an extern "C" block
+-ifeq ($(PLATFORM), OS_AIX)
++ifneq (,$(filter $(PLATFORM),OS_AIX OS_FREEBSD))
+ 	PLATFORM_CCFLAGS += -I$(GTEST_DIR)
+ 	PLATFORM_CXXFLAGS += -I$(GTEST_DIR)
+ else
+@@ -1551,7 +1551,7 @@ $(STATIC_LIBRARY): $(LIB_OBJECTS)
+ # 	Unit tests and tools
+ # ---------------------------------------------------------------------------
+ $(STATIC_LIBRARY): $(LIB_OBJECTS)
+-	$(AM_V_AR)rm -f $@ $(SHARED1) $(SHARED2) $(SHARED3) $(SHARED4)
++	$(AM_V_AR)rm -f $@ # $(SHARED1) $(SHARED2) $(SHARED3) $(SHARED4)
+ 	$(AM_V_at)$(AR) $(ARFLAGS) $@ $(LIB_OBJECTS)
+ 
+ $(STATIC_TEST_LIBRARY): $(TEST_OBJECTS)

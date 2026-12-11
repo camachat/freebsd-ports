@@ -1,0 +1,34 @@
+#!/bin/sh
+
+# PROVIDE: freediameterd
+# REQUIRE: LOGIN syslogd
+# KEYWORD: shutdown
+#
+# Add these lines to /etc/rc.conf.local or /etc/rc.conf
+# to enable this service:
+#
+# freediameterd_enable (bool):  Set to NO by default.
+#                               Set it to YES to enable freediameterd.
+# freediameterd_config (str):   Set to %%PREFIX%%/etc/freeDiameter/freeDiameter.conf
+#                               by default.
+# freediameterd_flags (str):    Set to "" by default.
+#                               Extra flags passed to freeDiameterd.
+
+. /etc/rc.subr
+
+name=freediameterd
+rcvar=freediameterd_enable
+desc="The freeDiameter daemon"
+
+load_rc_config $name
+
+: ${freediameterd_enable:=NO}
+: ${freediameterd_config:=%%PREFIX%%/etc/freeDiameter/freeDiameter.conf}
+
+pidfile=/var/run/${name}.pid
+procname=%%PREFIX%%/bin/freeDiameterd
+command=/usr/sbin/daemon
+command_args="-p ${pidfile} ${procname} -s -c ${freediameterd_config} ${freediameterd_flags}"
+required_files=${freediameterd_config}
+
+run_rc_command "$1"

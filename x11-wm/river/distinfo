@@ -1,0 +1,13 @@
+TIMESTAMP = 1794762225
+SHA256 (zig/zig-pixman-0.3.0.tar.gz) = 4b0b57ce37f7bb3a2c2fc76eec93d060830d2c92155bf2a6baa43d61ad05499e
+SIZE (zig/zig-pixman-0.3.0.tar.gz) = 7976
+SHA256 (zig/zig-pixman-0.4.0.tar.gz) = 4b0b57ce37f7bb3a2c2fc76eec93d060830d2c92155bf2a6baa43d61ad05499e
+SIZE (zig/zig-pixman-0.4.0.tar.gz) = 7976
+SHA256 (zig/zig-wayland-0.7.0.tar.gz) = 6eb33184b52f4b8f834c90f539dfb2fc0ec7ce5931896fadb4c3eab720b8c9b8
+SIZE (zig/zig-wayland-0.7.0.tar.gz) = 204061
+SHA256 (zig/zig-wlroots-0.20.3.tar.gz) = d87f720c7a979ad45af7a2006f932d22b03c1d48996f67453e4fca7e308be02d
+SIZE (zig/zig-wlroots-0.20.3.tar.gz) = 65582
+SHA256 (zig/zig-xkbcommon-0.5.0.tar.gz) = c8fe98ed77d92d6ea8aa56017ee1da9bb504a4e1419bc382d0f9fb0bcc39221f
+SIZE (zig/zig-xkbcommon-0.5.0.tar.gz) = 25314
+SHA256 (zig/river-river-v0.5.2_FJ0.tar.gz) = 04f650977deacbeea843b8f4db285034759517765cb084d1efe5d3471e1131d1
+SIZE (zig/river-river-v0.5.2_FJ0.tar.gz) = 180718

@@ -1,0 +1,47 @@
+[
+{ type: install
+  message: <<EOM
+The following step are required for a complete xrdp setup.
+
+1) Edit the configuration files in "%%ETCDIR%%" and the
+   "%%ETCDIR%%/startwm.sh" script.
+
+2) Install either of the following packages depending on your needs:
+   - pkg install x11-drivers/xorgxrdp        (xorg flavor)
+   - pkg install x11-drivers/xorgxrdp@xlibre (xlibre flavor)
+
+3) To enable audio redirection, install either of the following packages
+   according to your environment:
+   - pkg install audio/pipewire-module-xrdp
+   - pkg install audio/pulseaudio-module-xrdp
+
+4) Enable and start xrdp daemons:
+   - sysrc xrdp_enable="YES"
+   - sysrc xrdp_sesman_enable="YES"
+   - service xrdp allstart
+
+EOM
+}
+{ type: upgrade
+  maximum_version: "0.10.7,1"
+  message: <<EOM
+ACTIONS MAY BE REQUIRED: Upgrading from versions prior to 0.10.7
+
+When upgrading from xrdp prior to 0.10.7, please review the following
+settings (uncomment if they are commented out) to ensure xrdp runs with
+non-root privileges (the _xrdp user and group are created by this package).
+
+In xrdp.ini (see also xrdp.ini.sample):
+  runtime_user=_xrdp
+  runtime_group=_xrdp
+
+In sesman.ini (see also sesman.ini.sample):
+  SessionSockdirGroup=_xrdp
+
+If you use your own key and certificate, make them readable by runtime_group
+as well.  There is a also script, %%PREFIX%%/share/xrdp/xrdp-chkpriv, that
+shows you what needs to be changed.
+
+EOM
+}
+]

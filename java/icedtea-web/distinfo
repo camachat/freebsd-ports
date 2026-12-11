@@ -1,0 +1,5 @@
+TIMESTAMP = 1750150266
+SHA256 (AdoptOpenJDK-IcedTea-Web-icedtea-web-1.8.8-18-ga9557f6d9_GH0.tar.gz) = 1a4bf32d591a5d4e6ccf8d0c0d5268b24124b4ba91675323e93076a9aaec601c
+SIZE (AdoptOpenJDK-IcedTea-Web-icedtea-web-1.8.8-18-ga9557f6d9_GH0.tar.gz) = 2364605
+SHA256 (libxul-npapi-headers-45.9.0.tar.gz) = 625d86955aef95c7a0a4c192bb51a1e7833d30c2d53e390d07f97abd835744f8
+SIZE (libxul-npapi-headers-45.9.0.tar.gz) = 15637

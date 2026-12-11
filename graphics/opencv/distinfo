@@ -1,0 +1,11 @@
+TIMESTAMP = 1796236710
+SHA256 (opencv-opencv-5.1.0_GH0.tar.gz) = 638c1dae7e37e45afea21aa217dc667ad7cf57acc66cdf652c074f1e0e5ad6d2
+SIZE (opencv-opencv-5.1.0_GH0.tar.gz) = 83196865
+SHA256 (vpisarev-opencv_3rdparty-cc7d85179d69a704bee209aa37ce8a657f2f8b34_GH0.tar.gz) = a5a2c4f3d6e6b4a0c2b3db16d8ec4828e3f224a746aca36af5ece67b985a9749
+SIZE (vpisarev-opencv_3rdparty-cc7d85179d69a704bee209aa37ce8a657f2f8b34_GH0.tar.gz) = 1983977
+SHA256 (opencv-ade-v0.1.2e_GH0.tar.gz) = 107711887d413127955d64a0e42974ec379c1ebb81832c79a21a9e3a2110e4bf
+SIZE (opencv-ade-v0.1.2e_GH0.tar.gz) = 117054
+SHA256 (opencv-opencv_3rdparty-4fe81acdb1688d5f2a3fa6f34b1c28793e706f0b_GH0.tar.gz) = 0ffa295375547db4be9dea10a99806de7739ed4f45cb8d2a5092569ce7ac6631
+SIZE (opencv-opencv_3rdparty-4fe81acdb1688d5f2a3fa6f34b1c28793e706f0b_GH0.tar.gz) = 45472636
+SHA256 (opencv-opencv_contrib-5.1.0_GH0.tar.gz) = 6aee68285f0e7b7bf77d3656bc6568820c6f15704860fc0922def357d40ebeff
+SIZE (opencv-opencv_contrib-5.1.0_GH0.tar.gz) = 72475290

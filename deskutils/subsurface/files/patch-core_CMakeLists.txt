@@ -1,0 +1,11 @@
+--- core/CMakeLists.txt.orig
++++ core/CMakeLists.txt
+@@ -14,7 +14,7 @@
+ 	set(PLATFORM_SRC ios.cpp)
+ elseif(CMAKE_SYSTEM_NAME STREQUAL "Windows")
+ 	set(PLATFORM_SRC windows.cpp)
+-elseif(CMAKE_SYSTEM_NAME STREQUAL "OpenBSD")
++elseif(CMAKE_SYSTEM_NAME MATCHES "^(OpenBSD|FreeBSD)$")
+ 	set(PLATFORM_SRC unix.cpp)
+ endif()
+ 

@@ -1,0 +1,8 @@
+bin/ecrire
+share/applications/ecrire.desktop
+share/icons/ecrire.png
+share/icons/ecrire.svg
+share/icons/hicolor/128x128/apps/ecrire.png
+share/icons/hicolor/scalable/apps/ecrire.svg
+%%DATADIR%%/AUTHORS
+%%DATADIR%%/COPYING

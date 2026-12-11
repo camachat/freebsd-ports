@@ -1,0 +1,5 @@
+TIMESTAMP = 1795556543
+SHA256 (go/security_vulnx/vulnx-v2.1.0/v2.1.0.mod) = 7cf20383ee51f36d5d8498b4cd195dfa20c96a94ef6aa48e09a562f6c5ea51dc
+SIZE (go/security_vulnx/vulnx-v2.1.0/v2.1.0.mod) = 4867
+SHA256 (go/security_vulnx/vulnx-v2.1.0/v2.1.0.zip) = d4d9f76bd62e9b84d7fd132d0cb02190f4d91271026f82440470c9635816175e
+SIZE (go/security_vulnx/vulnx-v2.1.0/v2.1.0.zip) = 1832163

@@ -1,0 +1,11 @@
+--- services/service_manager/BUILD.gn.orig	2026-11-30 23:13:45 UTC
++++ services/service_manager/BUILD.gn
+@@ -63,7 +63,7 @@ source_set("service_manager") {
+     ]
+   }
+ 
+-  if (is_linux || is_chromeos) {
++  if ((is_linux || is_chromeos) && !is_bsd) {
+     deps += [ "//sandbox/linux:sandbox_services" ]
+   }
+ }

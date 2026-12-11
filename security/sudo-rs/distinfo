@@ -1,0 +1,7 @@
+TIMESTAMP = 1796852099
+SHA256 (rust/crates/glob-0.3.4.crate) = e4eba85ea1d0a966a983acd07deee566e67395d2d96b6fb39e62b5a833f1eb0b
+SIZE (rust/crates/glob-0.3.4.crate) = 23511
+SHA256 (rust/crates/libc-0.2.191.crate) = 65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a
+SIZE (rust/crates/libc-0.2.191.crate) = 855401
+SHA256 (trifectatechfoundation-sudo-rs-v0.2.16_GH0.tar.gz) = e83946d99e36bfa08e3dadd011686b680b2b2be8c820c67b799c9b52f53e3e4d
+SIZE (trifectatechfoundation-sudo-rs-v0.2.16_GH0.tar.gz) = 1248570

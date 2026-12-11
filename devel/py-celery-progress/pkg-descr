@@ -1,0 +1,6 @@
+Celery Progress provides drop in, configurable, dependency-free progress
+bars for Django/Celery applications.
+
+A task reports its progress through a ProgressRecorder; a Django view and a
+small JavaScript helper poll (or, with Django Channels, receive over a
+websocket) that progress and render it as a progress bar.

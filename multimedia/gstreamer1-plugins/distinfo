@@ -1,0 +1,9 @@
+TIMESTAMP = 1796949886
+SHA256 (gst-plugins-base-1.28.10.tar.xz) = b8794b37bf24ab961444a32e4584d80718ef46f6172b5894a1cff472703520ab
+SIZE (gst-plugins-base-1.28.10.tar.xz) = 2592156
+SHA256 (gst-plugins-bad-1.28.10.tar.xz) = d1f977b31a955f2e4056bf76e4140aedb6514dd4ac6cf827677053b6778b37ae
+SIZE (gst-plugins-bad-1.28.10.tar.xz) = 8429368
+SHA256 (gst-plugins-ugly-1.28.10.tar.xz) = 4805392d6f87d745642ffab4ff65cfbb8fb2b99f973400e3ecea4efb3642f3b0
+SIZE (gst-plugins-ugly-1.28.10.tar.xz) = 255720
+SHA256 (gst-plugins-good-1.28.10.tar.xz) = 1d5b4eadb355abebc73007431040802697331f50800b301369dcdbe1435ecd80
+SIZE (gst-plugins-good-1.28.10.tar.xz) = 6060212

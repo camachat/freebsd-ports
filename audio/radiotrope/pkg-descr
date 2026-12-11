@@ -1,0 +1,19 @@
+Radiotrope is a GUI and CLI internet radio player. It’s an AI agent-enabled
+player built with Rust, Slint, and MCP.
+
+Features
+
+  - Find stations: typo-tolerant search by name, country, genre and language in
+    the Radiotrope station directory, or play any stream address
+  - Plays almost anything: MP3, AAC, HE-AAC, Vorbis, Opus and FLAC over
+    Icecast/SHOUTcast, HLS and plain HTTP, with song titles from ICY and ID3
+  - Sounds right: 10-band equalizer with 14 presets, volume leveler, hiss, hum
+    and rumble filters
+  - Records: MP3, Opus or WAV, by hand or on a schedule
+  - Wakes you, sends you to sleep: Scheduler for plays, recordings and stops,
+    plus a sleep timer
+  - AI agents: 19 MCP tools, shared by every agent on your computer or your
+    network
+  - Phone remote: pair the Radiotrope Remote app with a QR code
+  - Also: a terminal player, a station checker for monitoring, and an
+    experimental Raspberry Pi kiosk image

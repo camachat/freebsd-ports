@@ -1,0 +1,5 @@
+TIMESTAMP = 1796404583
+SHA256 (go/sysutils_diffoci/diffoci-v0.2.0/v0.2.0.mod) = e16dc5051bba2bc338c3b1c13283c7f54d4f6ab1453395fb3992b66d594d4c15
+SIZE (go/sysutils_diffoci/diffoci-v0.2.0/v0.2.0.mod) = 2859
+SHA256 (go/sysutils_diffoci/diffoci-v0.2.0/v0.2.0.zip) = ab9b546dc9aad771c688559b1b14b30ba2a505287c8c0ccc416c61db55f8994e
+SIZE (go/sysutils_diffoci/diffoci-v0.2.0/v0.2.0.zip) = 108000

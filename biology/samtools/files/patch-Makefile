@@ -1,0 +1,47 @@
+--- Makefile.orig	2026-10-27 08:11:47 UTC
++++ Makefile
+@@ -21,14 +21,14 @@
+ # FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+ # DEALINGS IN THE SOFTWARE.
+ 
+-CC       = gcc
+-AR       = ar
+-AWK      = awk
+-CPPFLAGS =
++CC       ?= gcc
++AR       ?= ar
++AWK      ?= awk
++CPPFLAGS ?=
+ #CFLAGS   = -g -Wall -O2 -pedantic -std=c99 -D_XOPEN_SOURCE=700
+-CFLAGS   = -g -Wall -O2
+-LDFLAGS  =
+-LIBS     =
++CFLAGS   ?= -g -Wall -O2
++LDFLAGS  ?=
++LIBS     ?=
+ 
+ LZ4DIR   = ./lz4
+ LZ4_CPPFLAGS = -I$(LZ4DIR)
+@@ -58,14 +58,14 @@ misc_bindir = $(bindir)
+ # Installation location for $(MISC_PROGRAMS) and $(MISC_SCRIPTS)
+ misc_bindir = $(bindir)
+ 
+-MKDIR_P = mkdir -p
+-INSTALL = install -p
+-INSTALL_DATA    = $(INSTALL) -m 644
+-INSTALL_DIR     = $(MKDIR_P) -m 755
+-INSTALL_MAN     = $(INSTALL_DATA)
+-INSTALL_PROGRAM = $(INSTALL)
+-INSTALL_SCRIPT  = $(INSTALL_PROGRAM)
+-
++# Use BSD_INSTALL_PROGRAM to strip when WITH_DEBUG not set
++MKDIR_P         = mkdir -p
++INSTALL         = install -p
++INSTALL_DATA    = ${BSD_INSTALL_DATA}
++INSTALL_DIR     = $(MKDIR_P)
++INSTALL_MAN     = ${BSD_INSTALL_MAN}
++INSTALL_PROGRAM = ${BSD_INSTALL_PROGRAM}
++INSTALL_SCRIPT  = ${BSD_INSTALL_SCRIPT}
+ 
+ PROGRAMS = samtools
+ 

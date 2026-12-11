@@ -1,0 +1,5 @@
+TIMESTAMP = 1796903550
+SHA256 (go/databases_weaviate/weaviate-weaviate-v1.41.3_GH0/go.mod) = 4fc0d0977a01604c522393ce5623f41e108b9cf84b912d90f7e07762e5bd5ff7
+SIZE (go/databases_weaviate/weaviate-weaviate-v1.41.3_GH0/go.mod) = 14072
+SHA256 (go/databases_weaviate/weaviate-weaviate-v1.41.3_GH0/weaviate-weaviate-v1.41.3_GH0.tar.gz) = ca6b319e916f71f29fbfc387b10c9d9dd58e6a91f7d306480ca69c22919a3c7f
+SIZE (go/databases_weaviate/weaviate-weaviate-v1.41.3_GH0/weaviate-weaviate-v1.41.3_GH0.tar.gz) = 12689812

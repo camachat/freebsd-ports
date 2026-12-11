@@ -1,0 +1,134 @@
+#!/bin/sh
+# Start or stop strongswan
+
+# PROVIDE: strongswan
+# REQUIRE: DAEMON
+# BEFORE: LOGIN
+# KEYWORD: shutdown
+
+# strongswan_enable (bool):
+#	Set it to "YES" to enable strongswan
+#	Default is "NO"
+# strongswan_interface (string):
+#	Set the control interface to use.
+#	Valid options are:
+#	"stroke" for the old ipsec/startr interface
+#	"vici" for the newer swanctl intrface
+#	Default is "%%INTERFACE%%"
+# strongswan_vici_timeout (int):
+#	Number of seconds to wait for charon to finish its startup
+#	(to write its pidfile) before giving up loading the swanctl
+#	configuration.
+#	Default is "60"
+
+. /etc/rc.subr
+
+name=strongswan
+desc="Strongswan IPsec startup script"
+required_modules="ipsec"
+rcvar=strongswan_enable
+
+load_rc_config $name
+
+: ${strongswan_enable:=NO}
+: ${strongswan_interface:="%%INTERFACE%%"}
+: ${strongswan_vici_timeout:=60}
+
+extra_commands="reload statusall"
+
+charon_command=%%PREFIX%%/libexec/ipsec/charon
+charon_pidfile=/var/run/charon.pid
+swanctl_command=%%PREFIX%%/sbin/swanctl
+
+case $strongswan_interface in
+[Ss][Tt][Rr][Oo][Kk][Ee])
+	# "stroke"
+	command="%%PREFIX%%/sbin/ipsec"
+	start_precmd=command_args=start
+	stop_cmd="${command} stop"
+	status_cmd="${command} status"
+	reload_cmd="${command} reload"
+	statusall_cmd="${command} statusall"
+	;;
+
+[Vv][Ii][Cc][Ii])
+	# "vici"
+	command=/usr/sbin/daemon
+	pidfile=/var/run/daemon-charon.pid
+	command_args="-S -P ${pidfile} ${charon_command} --use-syslog"
+
+	required_files=${charon_command}
+	extra_commands="reload statusall"
+
+	start_precmd=${name}_swanctl_prestart
+	start_postcmd=${name}_swanctl_poststart
+	status_cmd="${swanctl_command} --stats"
+	reload_cmd=${name}_swanctl_reload
+	statusall_cmd=${name}_swanctl_statusall
+	;;
+
+	*)
+	# "default"
+	warn "\$strongswan_interface setting is invalid - options supported are \"stroke\" or \"vici\"."
+	exit 1
+	;;
+esac
+
+strongswan_swanctl_prestart()
+{
+	local _pid
+
+	# rc.subr only knows about the daemon(8) supervisor.  Refuse to
+	# start if a charon is running without it.
+	_pid=$(check_pidfile ${charon_pidfile} ${charon_command})
+	if [ -n "${_pid}" ]; then
+		warn "charon is already running as pid ${_pid}, but not under control of this script."
+		return 1
+	fi
+
+	# A charon that was killed leaves its pidfile behind.  Remove the
+	# stale one, else it is mistaken for the pidfile of the new charon.
+	rm -f ${charon_pidfile}
+}
+
+strongswan_swanctl_poststart()
+{
+	local _waited=0
+
+	# Need to wait for charon to finish startup, else the vici socket
+	# does not exist yet.  charon creates the socket while it loads its
+	# plugins and writes its pidfile right after that, which can take
+	# much longer than a few seconds on a busy system.
+	while [ ! -f ${charon_pidfile} ]; do
+		# daemon(8) creates its pidfile before it returns and removes
+		# it once charon has exited, e.g. on a configuration error.
+		if [ ! -f ${pidfile} ]; then
+			warn "charon exited during startup, swanctl configuration NOT loaded."
+			return 1
+		fi
+		if [ ${_waited} -ge ${strongswan_vici_timeout} ]; then
+			warn "charon not ready after ${strongswan_vici_timeout} seconds, swanctl configuration NOT loaded."
+			warn "Run \"service ${name} reload\" once charon is up."
+			return 1
+		fi
+		sleep 1
+		_waited=$((_waited + 1))
+	done
+
+	${swanctl_command} --load-all --noprompt
+}
+
+strongswan_swanctl_reload()
+{
+	${swanctl_command} --reload-settings
+	${swanctl_command} --load-all --noprompt
+}
+
+strongswan_swanctl_statusall()
+{
+	${swanctl_command} --stats
+	${swanctl_command} --list-conns
+	${swanctl_command} --list-sas
+}
+
+run_rc_command "$1"

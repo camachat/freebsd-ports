@@ -1,0 +1,5 @@
+TIMESTAMP = 1796557805
+SHA256 (go/security_y509/y509-v1.19.0/v1.19.0.mod) = 198374c8b2c5540c3ac86523b43ca569f28e7f31cd114d134510a6dee173b6dc
+SIZE (go/security_y509/y509-v1.19.0/v1.19.0.mod) = 11543
+SHA256 (go/security_y509/y509-v1.19.0/v1.19.0.zip) = 2bd79f7c6bcf68385d0ef3682abd3125e2015ca239b1cba3a0450c86adbdeaec
+SIZE (go/security_y509/y509-v1.19.0/v1.19.0.zip) = 1996949

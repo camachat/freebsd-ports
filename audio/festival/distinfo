@@ -1,0 +1,5 @@
+TIMESTAMP = 1791781914
+SHA256 (festvox-festival-2.5.1-affb4cc_GH0.tar.gz) = e2d820484ae9bfc4122b4492ce096fa9ecfa9f5dc78611b252caae84da4cc743
+SIZE (festvox-festival-2.5.1-affb4cc_GH0.tar.gz) = 839424
+SHA256 (15-hts21compat.diff) = 9e54d15a14391a0780014f8626945642bdce4ab160c18a626bff77acd54f1670
+SIZE (15-hts21compat.diff) = 125975
