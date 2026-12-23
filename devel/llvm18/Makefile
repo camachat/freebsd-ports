@@ -467,6 +467,13 @@ post-patch-LLD-on:
 	${REINPLACE_CMD} -e "s|'indexsidebar.html'|['indexsidebar.html']|" \
 	    ${WRKSRC}/lld/docs/conf.py
 
+post-patch-LLDB-on:
+	${REINPLACE_CMD} -e 's|Lua_EXECUTABLE lua5\.3|Lua_EXECUTABLE lua${LUA_VER}|g' \
+	    -e 's|lib\/lua\/5\.3|lib/lua/${LUA_VER}|g' \
+	    ${WRKSRC}/lldb/CMakeLists.txt
+	${REINPLACE_CMD} -e 's|Lua 5\.3 EXACT|Lua ${LUA_VER} EXACT|g' \
+	    ${WRKSRC}/lldb/cmake/modules/FindLuaAndSwig.cmake
+
 post-install:
 	${INSTALL_SCRIPT} ${WRKDIR}/llvm-wrapper.sh \
 	    ${STAGEDIR}${PREFIX}/bin/${FIRST_COMMAND}${LLVM_SUFFIX}

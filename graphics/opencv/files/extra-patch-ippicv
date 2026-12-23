@@ -1,0 +1,30 @@
+--- ippicv_lnx/iw/src/memset_s.c.orig	2026-12-02 15:55:30.625308000 -0600
++++ ippicv_lnx/iw/src/memset_s.c	2026-12-02 15:58:45.496990000 -0600
+@@ -46,6 +46,7 @@
+   #include "safestring/mem_primitives_lib.h"
+   #include "safestring/safe_mem_lib.h"
+ 
++#if !((__POSIX_VISIBLE >= 200112 || defined(_XLOCALE_H_)) && __EXT1_VISIBLE)
+ /**
+  * NAME
+  *    memset_s
+@@ -106,5 +107,6 @@ errno_t memset_s(void *dest, rsize_t len, uint8_t valu
+ 
+     return EOK;
+ }
++#endif
+ 
+ #endif
+--- ippicv_lnx/iw/include/safestring/safe_mem_lib.h.orig	2026-12-02 15:55:22.644215000 -0600
++++ ippicv_lnx/iw/include/safestring/safe_mem_lib.h	2026-12-02 15:57:17.246387000 -0600
+@@ -59,8 +59,10 @@ extern errno_t memcpy_s(void *dest, rsize_t dmax, cons
+ /* copy memory */
+ extern errno_t memcpy_s(void *dest, rsize_t dmax, const void *src, rsize_t slen);
+ 
++#if !((__POSIX_VISIBLE >= 200112 || defined(_XLOCALE_H_)) && __EXT1_VISIBLE)
+ /* set bytes */
+ extern errno_t memset_s(void *dest, rsize_t dmax, uint8_t value);
++#endif
+ 
+ #ifdef __cplusplus
+ }

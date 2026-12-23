@@ -17,7 +17,7 @@ LIB_DEPENDS=	libbotan-3.so:security/botan3 \
 		libjansson.so:devel/jansson \
 		libunistring.so:devel/libunistring
 
-USES=		compiler:c++11-lang gmake gnome lua:54 perl5 pkgconfig
+USES=		compiler:c++11-lang gmake gnome lua perl5 pkgconfig
 USE_GITHUB=	yes
 GH_ACCOUNT=	solemnwarning
 USE_GNOME=	atk cairo gdkpixbuf glib20 gtk30 pango

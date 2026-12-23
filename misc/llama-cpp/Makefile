@@ -1,6 +1,6 @@
 PORTNAME=	llama-cpp
 DISTVERSIONPREFIX=	b
-DISTVERSION=	13368 # gh release view --repo ggml-org/llama.cpp --json tagName -q .tagName (0.6.0 now but there is a compilation issue with it, so keep using the old scheme instead)
+DISTVERSION=	13580 # gh release view --repo ggml-org/llama.cpp --json tagName -q .tagName (0.6.0 now but there is a compilation issue with it, so keep using the old scheme instead)
 CATEGORIES=	misc # machine-learning
 MASTER_SITES=	https://huggingface.co/buckets/ggml-org/llama-ui/resolve/${UI_ASSETS_TAG}/:ui_assets
 DISTFILES=	dist.tar.gz:ui_assets \
@@ -20,7 +20,7 @@ LICENSE_FILE=	${WRKSRC}/LICENSE
 
 LIB_DEPENDS=	libggml-base.so:misc/ggml
 
-USES=		cmake:testing compiler:c++11-lang cpe python:run shebangfix ssl
+USES=		cmake:testing compiler:c++11-lang cpe llvm:build,min=23 python:run shebangfix ssl
 
 CPE_VENDOR=	ggml
 CPE_PRODUCT=	llama.cpp
@@ -37,8 +37,8 @@ GH_PROJECT=	llama.cpp
 SHEBANG_GLOB=	*.py
 
 SO_SUFFIX=	1.2.0
-UI_ASSETS_TAG=	b${PORTVERSION}
-
+SO_MAJOR=	${SO_SUFFIX:C/\..*//}
+UI_ASSETS_TAG=	latest
 
 CMAKE_ON=	BUILD_SHARED_LIBS \
 		BUILD_STATIC_LIBS \
@@ -52,8 +52,7 @@ CMAKE_TESTING_ON=	LLAMA_BUILD_TESTS
 USER=		nobody
 SUB_LIST=	USER=${USER}
 
-PLIST_SUB+=	DISTVERSION=${DISTVERSION} \
-		SO_SUFFIX=${SO_SUFFIX}
+PLIST_SUB+=	DISTVERSION=${DISTVERSION} SO_MAJOR=${SO_MAJOR} SO_SUFFIX=${SO_SUFFIX}
 
 OPTIONS_DEFINE=		EXAMPLES
 OPTIONS_DEFAULT=	EXAMPLES

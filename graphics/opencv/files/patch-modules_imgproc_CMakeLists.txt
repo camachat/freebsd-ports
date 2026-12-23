@@ -1,0 +1,34 @@
+--- modules/imgproc/CMakeLists.txt.orig	2026-11-05 11:18:05 UTC
++++ modules/imgproc/CMakeLists.txt
+@@ -37,17 +37,9 @@ if(HAVE_HARFBUZZ)
+   unset(HAVE_UNIFONT CACHE)
+ 
+   if (WITH_UNIFONT)
+-      ocv_download(FILENAME ${UNIFONT_NAME}
+-                   HASH ${UNIFONT_MD5}
+-                   URL
+-                     "${OPENCV_UNIFONT_URL}"
+-                     "${UNIFONT_URL}"
+-                   DESTINATION_DIR "${CMAKE_CURRENT_BINARY_DIR}"
+-                   ID UNIFONT
+-                   STATUS res
+-                   RELATIVE_URL)
+-
+-      if (res)
++    set(DESTINATION_DIR ${CMAKE_CURRENT_BINARY_DIR})
++    set(FILENAME ${UNIFONT_NAME})
++    if (EXISTS ${FILENAME})
+           message(STATUS "Unicode font has been downloaded successfully.")
+           set(HAVE_UNIFONT ON CACHE INTERNAL "")
+       else()
+@@ -72,8 +64,8 @@ if(HAVE_HARFBUZZ)
+   ocv_target_link_libraries(${the_module} LINK_PRIVATE ${ZLIB_LIBRARIES})
+   ocv_install_3rdparty_licenses(fonts fonts/Rubik_OFL.txt)
+ 
+-  ocv_module_include_directories(opencv_imgproc ${HARFBUZZ_INCLUDE_DIR})
+-  ocv_target_link_libraries(${the_module} LINK_PRIVATE ${HARFBUZZ_LIBRARIES})
++  ocv_module_include_directories(opencv_imgproc ${HARFBUZZ_RASTER_INCLUDE_DIR} ${HARFBUZZ_INCLUDE_DIR})
++  ocv_target_link_libraries(${the_module} LINK_PRIVATE ${HARFBUZZ_RASTER_LIBRARIES} ${HARFBUZZ_LIBRARIES})
+   if(HARFBUZZ_IS_BUNDLED)
+     ocv_install_3rdparty_licenses(harfbuzz "${OpenCV_SOURCE_DIR}/3rdparty/harfbuzz/COPYING")
+   endif()

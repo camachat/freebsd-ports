@@ -1,11 +1,7 @@
 PORTNAME=	opencv
-DISTVERSION=	4.14.0
-PORTREVISION=	1
+DISTVERSION=	5.1.0
+PORTREVISION=	0
 CATEGORIES=	graphics
-
-PATCH_SITES=	https://github.com/opencv/opencv/commit/
-PATCHFILES=	f347805418235374f54064f36fc8c248bd599e86.patch:-p1
-
 MAINTAINER=	desktop@FreeBSD.org
 COMMENT=	Open Source Computer Vision library
 WWW=		https://opencv.org/
@@ -20,16 +16,23 @@ LIB_DEPENDS=	libfreetype.so:print/freetype2 \
 USES=		cmake compiler:c++14-lang cpe gnome localbase:ldflags pkgconfig
 USE_GITHUB=	yes
 GH_PROJECT=	ade:ade opencv_3rdparty:ippicv opencv_contrib:contrib
-GH_TAGNAME=	7f55c0c26be418d494615afca15218566775c725:ippicv v0.1.2e:ade
+GH_TAGNAME=	4fe81acdb1688d5f2a3fa6f34b1c28793e706f0b:ippicv v0.1.2e:ade
+GH_TUPLE=	vpisarev:opencv_3rdparty:cc7d85179d69a704bee209aa37ce8a657f2f8b34:unifont
 USE_LDCONFIG=	yes
 
 CMAKE_ARGS=	-DOPENCV_EXTRA_MODULES_PATH="${WRKSRC}/contrib/modules"
 CMAKE_ON=	OPENCV_GENERATE_PKGCONFIG OPENCV_SKIP_CMAKE_CXX_STANDARD
 CMAKE_OFF=	BUILD_opencv_python2 BUILD_TESTS OPENCV_GENERATE_SETUPVARS WITH_KLEIDICV
 
-DATADIR=	${PREFIX}/share/${PORTNAME}4
+OPENCV_RELEASE=	${DISTVERSION:C/-rc.*//}
+OPENCV_MAJOR_MINOR=${OPENCV_RELEASE:C/\.[0-9]$//}
+OPENCV_MAJOR=	${OPENCV_MAJOR_MINOR:C/\.[0-9]$//}
+OPENCV_MINOR=	${OPENCV_MAJOR_MINOR:C/^[0-9]\.//:C/\.[0-9]$//}
+OPENCV_DIR=${PORTNAME}${OPENCV_MAJOR}
 
-PLIST_SUB=	SHLIB_VER=${DISTVERSION} SHORTVERSION=${DISTVERSION:R:S/.//g}
+DATADIR=	${PREFIX}/share/${OPENCV_DIR}
+
+PLIST_SUB=	OPENCV_DIR=${OPENCV_DIR} SHLIB_VER=${DISTVERSION} SHORTVERSION=${OPENCV_MAJOR}${OPENCV_MINOR:U0:C/^[0-9]$/0&/}
 
 OPTIONS_DEFINE=		EIGEN GDAL GDCM HARDENING JAVA LTO ONNX OPENCL PATENTED \
 			PROTOBUF PYTHON TBB TESSERACT
@@ -80,7 +83,7 @@ LTO_DESC=	Enables Link Time Optimizations
 LTO_CMAKE_BOOL=	ENABLE_THIN_LTO
 
 ONNX_DESC=		Include Microsoft ONNX Runtim support
-ONNX_CMAKE_BOOL=	WITH_ONNX
+ONNX_CMAKE_BOOL=	WITH_ONNXRUNTIME
 ONNX_CMAKE_ON=		-DONNXRT_ROOT_DIR=${LOCALBASE}
 ONNX_LIB_DEPENDS=	libonnxruntime.so:misc/onnxruntime
 
@@ -218,8 +221,8 @@ OPENJPEG_CMAKE_BOOL=	WITH_OPENJPEG
 OPENJPEG_LIB_DEPENDS=	libopenjp2.so:graphics/openjpeg
 ###
 
-_IPPICV_amd64=	ippicv/ippicv_2021.12.0_lnx_intel64_20240425_general.tgz
-_IPPICV_i386=	ippicv/ippicv_2021.12.0_lnx_ia32_20240425_general.tgz
+_IPPICV_amd64=	ippicv/ippicv_2026.1.0_lnx_intel64_20260922_general.tgz
+#_IPPICV_i386=	ippicv/ippicv_2026.1.0_lnx_ia32_20240425_general.tgz
 
 .include <bsd.port.options.mk>
 
@@ -239,11 +242,17 @@ post-extract:
 	${MKDIR} ${BUILD_WRKSRC}/3rdparty/ade
 	${MV} ${WRKSRC_ade} \
 		${BUILD_WRKSRC}/3rdparty/ade
+# Handle unifont
+	${MKDIR} ${BUILD_WRKSRC}/modules/imgproc
+	${MV} ${WRKSRC_unifont}/WenQuanYiMicroHei.ttf.gz \
+		${BUILD_WRKSRC}/modules/imgproc
 # Handle ippicv
 .if defined(_IPPICV_${ARCH})
 	${MKDIR} ${BUILD_WRKSRC}/3rdparty/ippicv
 	(cd ${BUILD_WRKSRC}/3rdparty/ippicv && \
 		${EXTRACT_CMD} -xf ${WRKSRC_ippicv}/${_IPPICV_${ARCH}})
+	(cd ${BUILD_WRKSRC}/3rdparty/ippicv && \
+		patch -p0 < ${PATCHDIR}/extra-patch-ippicv)
 .endif
 
 post-patch:

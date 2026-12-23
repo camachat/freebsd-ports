@@ -1,6 +1,6 @@
---- modules/videoio/src/cap_v4l.cpp.orig	2025-12-30 07:52:05 UTC
+--- modules/videoio/src/cap_v4l.cpp.orig	2026-11-05 11:18:05 UTC
 +++ modules/videoio/src/cap_v4l.cpp
-@@ -227,16 +227,18 @@ make & enjoy!
+@@ -228,16 +228,18 @@ make & enjoy!
  #include <poll.h>
  
  #ifdef HAVE_CAMV4L2

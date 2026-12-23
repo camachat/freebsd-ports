@@ -25,6 +25,14 @@ GH_TUPLE=	emscripten-core:emsdk:c0bb220cb6e6f4e0fabb6f6db9efd53390ef5e56:emsdk/c
 		google:libprotobuf-mutator:4373c81cd7d50a65f7fbd8dc3779c0c3b1dc9d72:libprotobuf_mutator/cmake/external/libprotobuf-mutator \
 		onnx:onnx:e1ac8e74b620bbdc7ba07f0440806bd93f651a28:onnx/cmake/external/onnx
 
+OPTIONS_RADIO=	SIMD
+OPTIONS_RADIO_SIMD=	NATIVE AVX AVX2 AVX512
+
+NATIVE_CMAKE_BOOL=	onnxruntime_BUILD_FOR_NATIVE_MACHINE
+AVX_CMAKE_BOOL=	onnxruntime_USE_AVX
+AVX2_CMAKE_BOOL=	onnxruntime_USE_AVX2
+AVX512_CMAKE_BOOL=	onnxruntime_USE_AVX512
+
 CMAKE_SOURCE_PATH=	${WRKSRC}/cmake
 CMAKE_ON=	onnxruntime_BUILD_SHARED_LIB \
 		onnxruntime_USE_FULL_PROTOBUF
