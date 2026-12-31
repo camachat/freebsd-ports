@@ -1,8 +1,8 @@
 The ade distdata is downloaded and moved to the proper location by the ports 
 framework.
 
---- modules/gapi/cmake/DownloadADE.cmake.orig	2025-04-26 12:11:25 UTC
-+++ modules/gapi/cmake/DownloadADE.cmake
+--- contrib/modules/gapi/cmake/DownloadADE.cmake.orig	2026-06-05 15:27:01 UTC
++++ contrib/modules/gapi/cmake/DownloadADE.cmake
 @@ -2,18 +2,12 @@ set(ade_md5 "962ce79e0b95591f226431f7b5f152cd")
  set(ade_filename "v0.1.2e.zip")
  set(ade_subdir "ade-0.1.2e")

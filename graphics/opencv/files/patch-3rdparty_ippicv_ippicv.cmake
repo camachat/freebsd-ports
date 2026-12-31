@@ -1,6 +1,6 @@
---- 3rdparty/ippicv/ippicv.cmake.orig	2021-07-05 12:03:22 UTC
+--- 3rdparty/ippicv/ippicv.cmake.orig	2026-06-05 18:50:05 UTC
 +++ 3rdparty/ippicv/ippicv.cmake
-@@ -34,18 +34,11 @@ function(download_ippicv root_var)
+@@ -43,18 +43,11 @@ function(download_ippicv root_var)
    endif()
  
    set(THE_ROOT "${OpenCV_BINARY_DIR}/3rdparty/ippicv")
