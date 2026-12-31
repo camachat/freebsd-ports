@@ -10,7 +10,7 @@ WWW=		https://www.waffle-gl.org/
 LICENSE=	BSD2CLAUSE
 LICENSE_FILE=	${WRKSRC}/LICENSE.txt
 
-TEST_DEPENDS=	${LOCALBASE}/lib/dri/swrast_dri.so:graphics/mesa-dri
+TEST_DEPENDS=	${LOCALBASE}/lib/dri/swrast_dri.so:graphics/${GL_DEFAULT}
 
 USES=		cmake:indirect compiler:c11 gl localbase meson pkgconfig \
 		python:build display:test

@@ -241,7 +241,7 @@ GBM_LIB_DEPENDS=	libdisplay-info.so:sysutils/libdisplay-info \
 			libepoll-shim.so:devel/libepoll-shim \
 			libinput.so:x11/libinput \
 			libxkbcommon.so:x11/libxkbcommon
-GBM_RUN_DEPENDS=	mesa-dri>0:graphics/mesa-dri
+GBM_RUN_DEPENDS=	mesa-dri>0:graphics/${GL_DEFAULT}
 
 WAYLAND_VARS=		KODI_PLATFORM+=wayland
 WAYLAND_CATEGORIES=	wayland

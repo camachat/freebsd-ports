@@ -43,7 +43,7 @@ DESCR=	${.CURDIR}/pkg-descr-${FLAVOR}
 BUILD_DEPENDS+=	${LOCALBASE}/libdata/pkgconfig/dri.pc:graphics/mesa-libs
 RUN_DEPENDS+=	xkeyboard-config>=2.5:x11/xkeyboard-config \
 		xkbcomp:x11/xkbcomp \
-		${LOCALBASE}/lib/dri/libdril_dri.so:graphics/mesa-dri
+		${LOCALBASE}/lib/dri/libdril_dri.so:graphics/${GL_DEFAULT}
 
 MESON_ARGS+=	-Dxwin=false \
 		-Dxquartz=false \
