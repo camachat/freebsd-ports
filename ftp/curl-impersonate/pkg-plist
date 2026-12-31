@@ -22,6 +22,7 @@ bin/curl_chrome151
 bin/curl_chrome151_macos
 bin/curl_chrome152
 bin/curl_chrome152_macos
+bin/curl_chrome154
 bin/curl_chrome99
 bin/curl_chrome99_android
 bin/curl_edge101
@@ -33,6 +34,7 @@ bin/curl_firefox147
 bin/curl_firefox153
 bin/curl_firefox154
 bin/curl_firefox155
+bin/curl_firefox160
 bin/curl_safari153
 bin/curl_safari155
 bin/curl_safari170
