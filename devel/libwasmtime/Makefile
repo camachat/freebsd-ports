@@ -1,7 +1,8 @@
-PORTNAME=	lib${GH_PROJECT}
+PKGNAMEPREFIX?=	lib
+PORTNAME=	${GH_PROJECT}
 PORTVERSION=	52.0.1
 DISTVERSIONPREFIX=	v
-CATEGORIES=	devel
+CATEGORIES?=	devel
 
 MAINTAINER=	longros@FreeBSD.org
 COMMENT=	Library for fast and secure runtime for WebAssembly
@@ -25,12 +26,18 @@ GH_PROJECT=	wasmtime
 GH_TUPLE=	WebAssembly:component-model:d230073:component_model/tests/component-model \
 		WebAssembly:testsuite:92a3d80:testsuite/tests/spec_testsuite \
 		WebAssembly:wasi-testsuite:6345da2:wasi_testsuite/tests/wasi-testsuite
+
+WASMTIME_SLAVE?=	master
+CARGO_BUILD_ARGS?=	-p wasmtime-c-api
+CMAKE_SOURCE_PATH?=	${WRKSRC}/crates/c-api
+
 USE_LDCONFIG=	yes
 
 CMAKE_SOURCE_PATH=	${WRKSRC}/crates/c-api
 
 CARGO_BUILD_ARGS=	-p wasmtime-c-api
 
+.if ${WASMTIME_SLAVE} == master
 post-configure:
 	@cd ${CMAKE_SOURCE_PATH} && ${SETENV} ${CONFIGURE_ENV} ${CMAKE_BIN} ${CMAKE_ARGS}
 
@@ -44,5 +51,6 @@ do-install:
 	${RM} ${STAGEDIR}${PREFIX}/include/wasmtime/conf.h.in
 	${INSTALL_DATA} ${WRKDIR}/target/release/libwasmtime.a ${STAGEDIR}${PREFIX}/lib
 	${INSTALL_LIB} ${WRKDIR}/target/release/libwasmtime.so ${STAGEDIR}${PREFIX}/lib
+.endif
 
 .include <bsd.port.mk>
