@@ -1,6 +1,6 @@
---- ggml/src/ggml-cpu/CMakeLists.txt.orig	2025-04-23 21:32:35 UTC
+--- ggml/src/ggml-cpu/CMakeLists.txt.orig	2026-10-22 22:38:03 UTC
 +++ ggml/src/ggml-cpu/CMakeLists.txt
-@@ -236,7 +236,7 @@ function(ggml_add_cpu_backend_variant_impl tag_name)
+@@ -345,7 +345,7 @@ function(ggml_add_cpu_backend_variant_impl tag_name)
          else ()
              if (GGML_NATIVE)
                  list(APPEND ARCH_FLAGS -march=native)

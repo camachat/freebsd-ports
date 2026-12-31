@@ -1,0 +1,14 @@
+--- src/ggml-vulkan/CMakeLists.txt.orig	2026-12-16 09:50:10 UTC
++++ src/ggml-vulkan/CMakeLists.txt
+@@ -15,8 +15,9 @@ endif()
+     string(APPEND CMAKE_CXX_FLAGS " -D_ITERATOR_DEBUG_LEVEL=0")
+ endif()
+ 
+-include(cmake/shaderc.cmake)
+-ggml_vk_add_shaderc()
++include(FindPkgConfig)
++pkg_check_modules(shaderc REQUIRED IMPORTED_TARGET shaderc)
++add_library(ggml-vulkan::shaderc ALIAS PkgConfig::shaderc)
+ 
+ if (CMAKE_CXX_COMPILER_ID STREQUAL "MSVC")
+     # Parallel build object files
