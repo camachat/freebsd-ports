@@ -1,0 +1,47 @@
+#!/bin/sh
+
+# PROVIDE: diamcp
+# REQUIRE: LOGIN NETWORKING
+# KEYWORD: shutdown
+#
+# Add the following lines to /etc/rc.conf to enable diamcp:
+#
+# diamcp_enable (bool):		Set to "NO" by default.
+#				Set it to "YES" to enable diamcp.
+# diamcp_env_file (str):	Server settings (MCP_HOST, BRAVE_API_KEY, ...).
+#				Default: "%%PREFIX%%/etc/diamcp.env"
+# diamcp_user (str):		User to run diamcp as. Default: "nobody"
+# diamcp_cachedir (str):	Writable cache for yfinance and Playwright.
+#				Default: "/var/cache/diamcp"
+# diamcp_logfile (str):		Default: "/var/log/diamcp.log"
+
+. /etc/rc.subr
+
+name=diamcp
+rcvar=diamcp_enable
+desc="MCP server for web search and web page reading"
+
+load_rc_config $name
+
+: ${diamcp_enable:="NO"}
+: ${diamcp_env_file:="%%PREFIX%%/etc/diamcp.env"}
+: ${diamcp_user:="nobody"}
+: ${diamcp_cachedir:="/var/cache/diamcp"}
+: ${diamcp_logfile:="/var/log/diamcp.log"}
+
+pidfile="/var/run/${name}.pid"
+procname="%%DATADIR%%/server.py"
+command_interpreter="%%PYTHON_CMD%%"
+command="/usr/sbin/daemon"
+command_args="-t ${name} -p ${pidfile} -o ${diamcp_logfile} ${command_interpreter} ${procname}"
+start_precmd="${name}_precmd"
+
+diamcp_precmd()
+{
+	/usr/bin/install -d -m 750 -o ${diamcp_user} ${diamcp_cachedir}
+	/usr/bin/install -m 600 -o ${diamcp_user} /dev/null ${pidfile}
+	[ -e ${diamcp_logfile} ] || /usr/bin/install -m 640 -o ${diamcp_user} /dev/null ${diamcp_logfile}
+	export XDG_CACHE_HOME=${diamcp_cachedir}
+}
+
+run_rc_command "$1"

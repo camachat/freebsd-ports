@@ -1625,6 +1625,7 @@
     SUBDIR += py-cherrypy-cors
     SUBDIR += py-choreographer
     SUBDIR += py-cinemagoer
+    SUBDIR += py-courlan
     SUBDIR += py-cross-web
     SUBDIR += py-crossplane
     SUBDIR += py-css-html-js-minify
@@ -2077,6 +2078,7 @@
     SUBDIR += py-ticketutil
     SUBDIR += py-tornado
     SUBDIR += py-torrequest
+    SUBDIR += py-trafilatura
     SUBDIR += py-treq
     SUBDIR += py-ttrv
     SUBDIR += py-tuir

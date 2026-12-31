@@ -1,0 +1,24 @@
+[
+{ type: install
+  message: <<EOM
+To run diaMCP as a service:
+
+  1. Create %%PREFIX%%/etc/diamcp.env from the sample and set at least
+     BRAVE_API_KEY. The file is read as root and may hold secrets, so keep
+     it mode 600.
+  2. sysrc diamcp_enable=YES
+  3. service diamcp start
+
+The server listens on http://127.0.0.1:8000/mcp by default. To listen on
+another address, set MCP_HOST and MCP_AUTH_TOKEN in diamcp.env; clients
+then send "Authorization: Bearer <token>". The log is /var/log/diamcp.log.
+
+fetch_url(render_js=true) needs the RENDERJS option, which runs Linux
+Chromium through the Linux compatibility layer:
+
+  sysrc linux_enable=YES && service linux start
+  install -d -o nobody /var/cache/diamcp
+  su -m nobody -c 'env XDG_CACHE_HOME=/var/cache/diamcp %%PYTHON_CMD%% -m playwright install chromium'
+EOM
+}
+]

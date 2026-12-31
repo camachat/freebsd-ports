@@ -1,0 +1,4 @@
+Trafilatura is a Python package and command-line tool to gather text on
+the Web. It extracts the main content of a page, without navigation,
+headers and footers, along with metadata such as title, author and date,
+and outputs it as plain text, Markdown, JSON, CSV, HTML or XML.

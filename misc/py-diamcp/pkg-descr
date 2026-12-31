@@ -1,0 +1,14 @@
+diaMCP is a local Model Context Protocol (MCP) server that gives language
+models web search, web page and PDF reading, and market quotes. It speaks
+streamable HTTP and works with any MCP client, such as the llama.cpp web UI.
+
+Tools:
+- Web search through the Brave Search API and DuckDuckGo (text, news,
+  images, videos), with automatic fallback between them
+- Page reading that extracts the main content as Markdown (trafilatura),
+  reads PDFs, pages long documents, and can optionally render JavaScript
+- Stock, ETF, crypto and currency quotes from Yahoo Finance
+- Current time and a safe calculator
+
+Outbound requests refuse private and loopback addresses, and the server
+binds to localhost unless an access token is configured.

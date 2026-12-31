@@ -1,0 +1,12 @@
+bin/diamcp
+@sample(root,wheel,600) etc/diamcp.env.sample
+%%DATADIR%%/server.py
+%%DATADIR%%/tools/__init__.py
+%%DATADIR%%/tools/_models.py
+%%DATADIR%%/tools/_web.py
+%%DATADIR%%/tools/base.py
+%%DATADIR%%/tools/brave.py
+%%DATADIR%%/tools/builtin.py
+%%DATADIR%%/tools/duckduckgo.py
+%%DATADIR%%/tools/fetch.py
+%%DATADIR%%/tools/finance.py

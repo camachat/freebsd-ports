@@ -1,0 +1,3 @@
+Courlan cleans, normalizes, filters and samples URLs for web crawling.
+It removes tracking parameters, filters URLs by spam, content type and
+language heuristics, and checks whether links are internal or external.

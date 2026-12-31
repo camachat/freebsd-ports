@@ -508,6 +508,7 @@
     SUBDIR += py-datasets
     SUBDIR += py-deepspeed
     SUBDIR += py-detecta
+    SUBDIR += py-diamcp
     SUBDIR += py-diffusers
     SUBDIR += py-eemeter
     SUBDIR += py-einops
