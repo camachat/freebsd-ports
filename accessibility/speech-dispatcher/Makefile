@@ -22,7 +22,6 @@ USE_LDCONFIG=	yes
 
 GNU_CONFIGURE=	yes
 CONFIGURE_ARGS=	--disable-ltdl \
-		--with-espeak-ng=no \
 		--with-baratinoo=no \
 		--with-kali=no \
 		--with-ibmtts=no \
@@ -52,7 +51,7 @@ AO_LIB_DEPENDS=		libao.so:audio/libao
 AO_CONFIGURE_WITH=	libao
 
 ESPEAK_LIB_DEPENDS=	libespeak-ng.so:audio/espeak-ng
-ESPEAK_CONFIGURE_WITH=	espeak
+ESPEAK_CONFIGURE_WITH=	espeak-ng
 
 FESTIVAL_DESC=		Festival Speech Synthesis System support
 FESTIVAL_RUN_DEPENDS=	${LOCALBASE}/share/festival/lib/${PORTNAME}.scm:audio/festival-freebsoft-utils \
