@@ -1,20 +1,22 @@
 PORTNAME=	gst123
-DISTVERSION=	0.5.1
+DISTVERSION=	1.0.0
 CATEGORIES=	multimedia
 MASTER_SITES=	https://github.com/swesterfeld/${PORTNAME}/releases/download/${DISTVERSION}/
 
 MAINTAINER=	mce@FreeBSD.org
-COMMENT=	Command-line tool to play audio and video files
+COMMENT=	Flexible command line player based on gstreamer
 WWW=		https://space.twc.de/~stefan/gst123.php
 
-LICENSE=	LGPL20+
+LICENSE=	LGPL-2.0-or-later
 LICENSE_FILE=	${WRKSRC}/COPYING
 
-USES=		compiler:c++11-lang localbase gmake gnome gstreamer ncurses \
-		pkgconfig tar:bzip2 xorg
-USE_GNOME=	gtk30
-USE_GSTREAMER=	good libav
-USE_XORG=	x11 xorgproto
+LIB_DEPENDS=	libgraphene-1.0.so:graphics/graphene \
+		libvulkan.so:graphics/vulkan-loader
+
+USES=		compiler:c++11-lang gmake gnome gstreamer ncurses pkgconfig \
+		tar:bz2
+USE_GNOME=	cairo gdkpixbuf gtk40
+USE_GSTREAMER=	good libav rust
 
 GNU_CONFIGURE=	yes
 
