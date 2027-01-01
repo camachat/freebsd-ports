@@ -1,0 +1,7 @@
+redis-pane is a terminal user interface for Redis and Valkey. It browses a
+keyspace, shows the contents of a key and updates it live when another
+client changes it on the server.
+
+Every write shows the exact command before it runs, and writes can be locked
+depending on the environment. Standalone, Cluster and Sentinel deployments
+are supported, and it works over SSH.

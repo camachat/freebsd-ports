@@ -947,6 +947,7 @@
     SUBDIR += recutils
     SUBDIR += redis
     SUBDIR += redis-devel
+    SUBDIR += redis-pane
     SUBDIR += redis62
     SUBDIR += redis72
     SUBDIR += redis74
