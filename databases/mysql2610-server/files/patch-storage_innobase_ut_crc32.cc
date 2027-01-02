@@ -50,7 +50,7 @@
  uint64_t crc32_impl::update(uint64_t crc, uint64_t data) {
    return _mm_crc32_u64(crc, data);
  }
-@@ -443,25 +460,39 @@ uint64_t crc32_impl::update(uint64_t crc, uint64_t dat
+@@ -443,25 +460,41 @@ uint64_t crc32_impl::update(uint64_t crc, uint64_t dat
  
  #ifdef CRC32_ARM64
  #ifdef CRC32_ARM64_DEFAULT
@@ -66,6 +66,8 @@
  #ifdef CRC32_ARM64_DEFAULT
 +#ifndef __clang__
  MY_ATTRIBUTE((target("+crc")))
++#else
++MY_ATTRIBUTE((target("crc")))
 +#endif
  #endif /* CRC32_ARM64_DEFAULT */
  uint32_t crc32_impl::update(uint32_t crc, uint16_t data) {
@@ -90,7 +92,7 @@
  #endif /* CRC32_ARM64_DEFAULT */
  uint64_t crc32_impl::update(uint64_t crc, uint64_t data) {
    return (uint64_t)__crc32cd((uint32_t)crc, data);
-@@ -478,7 +509,7 @@ template <uint32_t w>
+@@ -478,7 +511,7 @@ template <uint32_t w>
  };
  #ifdef CRC32_x86_64
  template <uint32_t w>
@@ -99,7 +101,7 @@
  uint64_t use_pclmul::polynomial_mul_rev(uint32_t rev_u) {
    constexpr uint64_t flipped_w = flip_at_32(w);
    return _mm_cvtsi128_si64(_mm_clmulepi64_si128(
-@@ -508,7 +539,11 @@ template <uint32_t w>
+@@ -508,7 +541,11 @@ template <uint32_t w>
  }
  template <uint32_t w>
  #ifdef CRC32_ARM64_DEFAULT
@@ -111,7 +113,7 @@
  #endif /* CRC32_ARM64_DEFAULT */
  uint64_t use_pclmul::polynomial_mul_rev(uint32_t rev_u) {
    constexpr uint64_t flipped_w = flip_at_32(w);
-@@ -745,13 +780,17 @@ It's non-static so it can be unit-tested.
+@@ -745,13 +782,17 @@ It's non-static so it can be unit-tested.
  @param[in]      len     data length
  @return CRC-32C (polynomial 0x11EDC6F41) */
  #ifdef CRC32_x86_64_DEFAULT
@@ -130,7 +132,7 @@
  #endif /* CRC32_ARM64_DEFAULT */
  uint32_t crc32_using_pclmul(const byte *data, size_t len) {
    return crc32<use_pclmul>(0, data, len);
-@@ -765,13 +804,17 @@ It's non-static so it can be unit-tested.
+@@ -765,13 +806,17 @@ It's non-static so it can be unit-tested.
  @param[in]      len     data length
  @return CRC-32C (polynomial 0x11EDC6F41) */
  #ifdef CRC32_x86_64_DEFAULT
