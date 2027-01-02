@@ -86,6 +86,7 @@
     SUBDIR += bareos24-webui
     SUBDIR += bareos25-webui
     SUBDIR += beehive
+    SUBDIR += bifrost-ai
     SUBDIR += bluefish
     SUBDIR += bombadillo
     SUBDIR += bozohttpd

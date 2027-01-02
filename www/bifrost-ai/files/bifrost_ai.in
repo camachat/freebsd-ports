@@ -1,0 +1,43 @@
+#!/bin/sh
+
+# PROVIDE: bifrost_ai
+# REQUIRE: LOGIN
+# KEYWORD: shutdown
+
+# bifrost_ai_enable:  Enable Bifrost (default: NO).
+# bifrost_ai_host:    Listening address (default: 127.0.0.1).
+# bifrost_ai_port:    Listening port (default: 8080).
+# bifrost_ai_app_dir: Application data directory.
+# bifrost_ai_flags:   Additional command-line arguments.
+
+. /etc/rc.subr
+
+name=bifrost_ai
+rcvar=bifrost_ai_enable
+
+load_rc_config "${name}"
+
+: ${bifrost_ai_enable:="NO"}
+: ${bifrost_ai_host:="127.0.0.1"}
+: ${bifrost_ai_port:="8080"}
+: ${bifrost_ai_app_dir:="/var/db/bifrost-ai"}
+: ${bifrost_ai_flags:=""}
+
+pidfile="/var/run/${name}.pid"
+procname="%%PREFIX%%/bin/bifrost-http"
+command="/usr/sbin/daemon"
+command_args="-S -T bifrost_ai -p ${pidfile} -u bifrost_ai ${procname} \
+    -host ${bifrost_ai_host} -port ${bifrost_ai_port} \
+    -app-dir \"${bifrost_ai_app_dir}\" ${bifrost_ai_flags}"
+
+start_precmd="${name}_prestart"
+
+bifrost_ai_prestart()
+{
+    install -d -o bifrost_ai -g bifrost_ai -m 0700 \
+        "${bifrost_ai_app_dir}"
+}
+
+bifrost_ai_flags=""
+
+run_rc_command "$1"

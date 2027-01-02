@@ -361,7 +361,7 @@ uhub:*:411:411::0:0:uHub ADC Daemon:/nonexistent:/usr/sbin/nologin
 paseo-relay:*:412:412::0:0:Paseo relay:/nonexistent:/usr/sbin/nologin
 paseo-hub:*:413:413::0:0:Paseo Hub:/nonexistent:/usr/sbin/nologin
 certimate:*:414:414::0:0:Certimate Daemon:/var/db/certimate:/usr/sbin/nologin
-# free: 415
+bifrost_ai:*:415:415::0:0:Bifrost AI Gateway:/var/db/bifrost-ai:/usr/sbin/nologin
 # free: 416
 # free: 417
 # free: 418

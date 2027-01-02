@@ -1,0 +1,5 @@
+Bifrost is an HTTP gateway for large language model APIs. It provides
+a unified interface to multiple inference providers, with model routing,
+load balancing, failover, virtual API keys, usage accounting and an
+embedded administration interface. Inference is performed by upstream
+providers rather than by the gateway itself.

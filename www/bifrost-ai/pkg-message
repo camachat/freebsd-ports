@@ -1,0 +1,35 @@
+[
+{ type: install
+  message: <<EOM
+To enable and start Bifrost:
+
+    sysrc bifrost_ai_enable=YES
+    service bifrost_ai start
+
+By default, Bifrost listens on:
+
+    http://127.0.0.1:8080/
+
+Application configuration and persistent data are stored in:
+
+    /var/db/bifrost-ai/
+
+The following rc.conf variables can be used to customize
+the service:
+
+    bifrost_ai_host
+    bifrost_ai_port
+    bifrost_ai_app_dir
+    bifrost_ai_flags
+
+Before creating the first administrator account, configure a
+setup_token in /var/db/bifrost-ai/config.json and restart Bifrost.
+
+Configure authentication before exposing Bifrost to other hosts.
+
+For additional documentation, visit:
+
+    https://github.com/maximhq/bifrost
+EOM
+}
+]

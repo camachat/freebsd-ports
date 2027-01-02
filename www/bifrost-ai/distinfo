@@ -1,0 +1,7 @@
+TIMESTAMP = 1798819500
+SHA256 (go/www_bifrost-ai/maximhq-bifrost-2.10.0-transports-v2.10.0_GH0/bifrost-npm-cache-2.10.0.tar.zst) = 4eb320c159d682b555e9aa4285251f431dec02522c51bc396fe62f603b48983f
+SIZE (go/www_bifrost-ai/maximhq-bifrost-2.10.0-transports-v2.10.0_GH0/bifrost-npm-cache-2.10.0.tar.zst) = 108154492
+SHA256 (go/www_bifrost-ai/maximhq-bifrost-2.10.0-transports-v2.10.0_GH0/go.mod) = ee4c20ce48e2f6936596a3b5a176d8b6c83fe9480ac3ef8b8aa3aa0005d4a418
+SIZE (go/www_bifrost-ai/maximhq-bifrost-2.10.0-transports-v2.10.0_GH0/go.mod) = 12839
+SHA256 (go/www_bifrost-ai/maximhq-bifrost-2.10.0-transports-v2.10.0_GH0/maximhq-bifrost-2.10.0-transports-v2.10.0_GH0.tar.gz) = ac1df9394d4691b72cc34160a2b04d985284a5eac3dd30cabd769726f29d5f0b
+SIZE (go/www_bifrost-ai/maximhq-bifrost-2.10.0-transports-v2.10.0_GH0/maximhq-bifrost-2.10.0-transports-v2.10.0_GH0.tar.gz) = 632192393
