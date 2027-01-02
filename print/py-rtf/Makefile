@@ -1,6 +1,6 @@
 PORTNAME=	rtf
 PORTVERSION=	0.45
-PORTREVISION=	1
+PORTREVISION=	2
 CATEGORIES=	print python
 MASTER_SITES=	SF/py${PORTNAME}/py${PORTNAME}/${PORTVERSION}
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -11,6 +11,9 @@ COMMENT=	Library to create RTF documents using the Python language
 WWW=		https://pyrtf.sourceforge.net/
 
 LICENSE=	GPLv1
+
+DEPRECATED=	Python 2 code, fails to import on Python 3, dead upstream
+EXPIRATION_DATE=2027-02-28
 
 USES=		python
 USE_PYTHON=	autoplist distutils
