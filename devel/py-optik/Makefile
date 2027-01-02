@@ -1,6 +1,6 @@
 PORTNAME=	optik
 PORTVERSION=	1.5.3
-PORTREVISION=	1
+PORTREVISION=	2
 CATEGORIES=	devel python
 MASTER_SITES=	SF
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -10,6 +10,9 @@ COMMENT=	Command-line parsing library for Python
 WWW=		https://optik.sourceforge.net/
 
 LICENSE=	BSD3CLAUSE
+
+DEPRECATED=	Python 2 code, superseded by optparse in the Python standard library
+EXPIRATION_DATE=2027-02-28
 
 USES=		python
 USE_PYTHON=	distutils autoplist
