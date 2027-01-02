@@ -1,5 +1,5 @@
-TIMESTAMP = 1778927854
-SHA256 (go/net_go-tcping/pouriyajamshidi-tcping-v2.8.0_GH0/go.mod) = 8cedb7c10d50e8ea4bd7a34bf21ebaee5aeb918266ea8d1b77cd35e32b2dc749
-SIZE (go/net_go-tcping/pouriyajamshidi-tcping-v2.8.0_GH0/go.mod) = 1057
-SHA256 (go/net_go-tcping/pouriyajamshidi-tcping-v2.8.0_GH0/pouriyajamshidi-tcping-v2.8.0_GH0.tar.gz) = dc736e38202236b3bd49ce9610429d2ad79937ba641f202fbf01bf75ae10515a
-SIZE (go/net_go-tcping/pouriyajamshidi-tcping-v2.8.0_GH0/pouriyajamshidi-tcping-v2.8.0_GH0.tar.gz) = 1937147
+TIMESTAMP = 1798888058
+SHA256 (go/net_go-tcping/pouriyajamshidi-tcping-v3.0.0_GH0/go.mod) = 819d961c0b8c2a6179ca34f90f902b1258ec997de61381c703df39bd038fa1d4
+SIZE (go/net_go-tcping/pouriyajamshidi-tcping-v3.0.0_GH0/go.mod) = 682
+SHA256 (go/net_go-tcping/pouriyajamshidi-tcping-v3.0.0_GH0/pouriyajamshidi-tcping-v3.0.0_GH0.tar.gz) = 039eb0b5d366bfcbc048a53ff1e807aca7c9a7d24b60633555d2c67682ceac17
+SIZE (go/net_go-tcping/pouriyajamshidi-tcping-v3.0.0_GH0/pouriyajamshidi-tcping-v3.0.0_GH0.tar.gz) = 4981976

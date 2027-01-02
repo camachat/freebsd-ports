@@ -1,7 +1,6 @@
 PORTNAME=	tcping
 DISTVERSIONPREFIX=	v
-DISTVERSION=	2.8.0
-PORTREVISION=	10
+DISTVERSION=	3.0.0
 CATEGORIES=	net
 MASTER_SITES=	https://raw.githubusercontent.com/${GH_ACCOUNT}/${PORTNAME}/${DISTVERSIONFULL}/:gomod
 PKGNAMEPREFIX=	go-
@@ -22,12 +21,9 @@ USES=		go:modules
 USE_GITHUB=	yes
 GH_ACCOUNT=	pouriyajamshidi
 
-GO_MODULE=	github.com/${GH_ACCOUNT}/${PORTNAME}
+GO_MODULE=	github.com/${GH_ACCOUNT}/${PORTNAME}/v3
+GO_TARGET=	./cmd/tcping:gotcping
 
 PLIST_FILES=	bin/gotcping
-
-post-install:
-	@${MV} ${STAGEDIR}${PREFIX}/bin/${PORTNAME} \
-		${STAGEDIR}${PREFIX}/bin/gotcping
 
 .include <bsd.port.mk>
