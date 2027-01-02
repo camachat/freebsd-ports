@@ -22,8 +22,7 @@ LIB_DEPENDS=	libcurl.so:ftp/curl \
 		libtalerutil.so:finance/taler-exchange \
 		libunistring.so:devel/libunistring
 
-USES=		compiler:c11 cpe gettext-runtime meson pgsql pkgconfig \
-		shebangfix
+USES=		compiler:c11 cpe gettext-runtime meson pgsql pkgconfig shebangfix
 CPE_VENDOR=	gnu
 USE_LDCONFIG=	yes
 
