@@ -1,1 +1,4 @@
-VP is an SDL based image viewer.
+vp is an image viewer and slideshow built on SDL2. It shows anything
+SDL2_image can read, with pan and zoom, fullscreen, and an optional
+on-screen file name. It can also show images straight from http and https
+URLs.
