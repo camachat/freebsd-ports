@@ -1,6 +1,6 @@
 PORTNAME=	plex
 PORTVERSION=	1.1.5
-PORTREVISION=	1
+PORTREVISION=	2
 CATEGORIES=	devel python
 MASTER_SITES=	http://www.cosc.canterbury.ac.nz/greg.ewing/python/Plex/
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -9,6 +9,9 @@ DISTNAME=	Plex-${PORTVERSION}
 MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Lexical Analysis Module for Python
 WWW=		http://www.cosc.canterbury.ac.nz/~greg/python/Plex/
+
+DEPRECATED=	Python 2 code, fails to import on Python 3
+EXPIRATION_DATE=2027-02-28
 
 USES=		python
 USE_PYTHON=	distutils autoplist
