@@ -1,7 +1,6 @@
 PORTNAME=	yarr
 DISTVERSIONPREFIX=	v
-DISTVERSION=	2.9
-PORTREVISION=	4
+DISTVERSION=	3.0
 CATEGORIES=	www
 
 MAINTAINER=	decke@FreeBSD.org
@@ -16,13 +15,15 @@ USES=		go:modules
 USE_GITHUB=	yes
 GH_ACCOUNT=	nkanaev
 GH_TUPLE=	\
-		expr-lang:expr:v1.17.8:expr_lang_expr/vendor/github.com/expr-lang/expr \
-		fyne-io:systray:v1.12.0:fyne_io_systray/vendor/fyne.io/systray \
-		golang:net:v0.56.0:golang_net/vendor/golang.org/x/net \
-		golang:sys:v0.46.0:golang_sys/vendor/golang.org/x/sys \
-		golang:text:v0.38.0:golang_text/vendor/golang.org/x/text \
+		evanw:esbuild:v0.28.2:evanw_esbuild/vendor/github.com/evanw/esbuild \
+		expr-lang:expr:v1.18.2:expr_lang_expr/vendor/github.com/expr-lang/expr \
+		fyne-io:systray:v1.12.2:fyne_io_systray/vendor/fyne.io/systray \
+		godbus:dbus:v5.1.0:godbus_dbus_v5/vendor/github.com/godbus/dbus/v5 \
+		golang:net:v0.65.0:golang_net/vendor/golang.org/x/net \
+		golang:sys:v0.51.0:golang_sys/vendor/golang.org/x/sys \
+		golang:text:v0.45.0:golang_text/vendor/golang.org/x/text \
 		lib:pq:v1.12.3:lib_pq/vendor/github.com/lib/pq \
-		mattn:go-sqlite3:v1.14.24:mattn_go_sqlite3/vendor/github.com/mattn/go-sqlite3
+		mattn:go-sqlite3:v1.14.55:mattn_go_sqlite3/vendor/github.com/mattn/go-sqlite3
 
 USE_RC_SUBR=	${PORTNAME}
 
