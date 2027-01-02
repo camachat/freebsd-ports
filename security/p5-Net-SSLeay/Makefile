@@ -1,7 +1,8 @@
 PORTNAME=	Net-SSLeay
-PORTVERSION=	1.94
+PORTVERSION=	2.00
 CATEGORIES=	security perl5
 MASTER_SITES=	CPAN
+MASTER_SITE_SUBDIR=	CPAN:CHRISN
 PKGNAMEPREFIX=	p5-
 
 MAINTAINER=	perl@FreeBSD.org
@@ -10,14 +11,15 @@ WWW=		https://metacpan.org/release/Net-SSLeay
 
 LICENSE=	OpenSSL
 
+TEST_DEPENDS=	p5-Test-Pod>=1.41:devel/p5-Test-Pod
+
 USES=		perl5 shebangfix ssl
 USE_PERL5=	configure
+SHEBANG_FILES=	examples/*.pl
 
 CONFIGURE_ENV=	OPENSSL_PREFIX=${OPENSSLBASE}
 
 PORTEXAMPLES=	*
-
-SHEBANG_FILES=	examples/*.pl
 
 OPTIONS_DEFINE=	EXAMPLES
 
