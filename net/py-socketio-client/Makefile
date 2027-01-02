@@ -1,12 +1,11 @@
 PORTNAME=	socketio-client
-PORTVERSION=	0.6.7
-PORTREVISION=	1
+PORTVERSION=	0.7.2
 CATEGORIES=	net devel python
 MASTER_SITES=	PYPI/source/s/socketIO-client/
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
-DISTNAME=	socketIO_client-${PORTVERSION}
+DISTNAME=	socketIO-client-${PORTVERSION}
 
-MAINTAINER=	ports@FreeBSD.org
+MAINTAINER=	yudikur245@gmail.com
 COMMENT=	Socket.io client library for Python
 WWW=		https://github.com/invisibleroads/socketIO-client
 

@@ -1,3 +1,3 @@
-TIMESTAMP = 1533387968
-SHA256 (socketIO_client-0.6.7.tar.gz) = 4a6fb8c8f0771f2ec6019d2523d6cc0195a1f114a16e3be10dad66e07c523226
-SIZE (socketIO_client-0.6.7.tar.gz) = 20293
+TIMESTAMP = 1798887672
+SHA256 (socketIO-client-0.7.2.tar.gz) = 64cd84fba79cf97f28c11e64d1fc42a2221f2d7a4fada05ab381e2d73d74d2c1
+SIZE (socketIO-client-0.7.2.tar.gz) = 23488
