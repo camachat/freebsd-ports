@@ -1,6 +1,6 @@
 PORTNAME=	sgflib
 PORTVERSION=	1.0
-PORTREVISION=	1
+PORTREVISION=	2
 CATEGORIES=	games python
 MASTER_SITES=	http://gotools.sourceforge.net/sgflib/
 PKGNAMEPREFIX=	${PYTHON_PKGNAMEPREFIX}
@@ -12,6 +12,9 @@ WWW=		https://gotools.sourceforge.net/sgflib/
 
 LICENSE=	LGPL21
 LICENSE_FILE=	${WRKSRC}/lgpl.txt
+
+DEPRECATED=	Python 2 code, fails to import on Python 3
+EXPIRATION_DATE=2027-02-28
 
 USES=		python shebangfix tar:tgz
 USE_PYTHON=	flavors
