@@ -1,6 +1,6 @@
 PORTNAME=	after_commit_queue
 PORTVERSION=	1.3.0
-PORTREVISION=	1
+PORTREVISION=	2
 CATEGORIES=	databases rubygems
 MASTER_SITES=	RG
 
@@ -10,6 +10,9 @@ WWW=		https://github.com/shellycloud/after_commit_queue
 
 LICENSE=	MIT
 LICENSE_FILE=	${WRKSRC}/MIT-LICENSE
+
+DEPRECATED=	Abandoned upstream, repository archived, depends on EOL Rails 4.2
+EXPIRATION_DATE=2027-02-28
 
 RUN_DEPENDS?=	rubygem-activerecord4>=3.0:databases/rubygem-activerecord4
 
