@@ -1,7 +1,7 @@
 PORTNAME=	contour
 DISTVERSIONPREFIX=	v
 DISTVERSION=	0.8.0.9335
-PORTREVISION=	1
+PORTREVISION=	2
 CATEGORIES=	x11
 
 MAINTAINER=	tagattie@FreeBSD.org
@@ -16,7 +16,7 @@ BUILD_DEPENDS=	${LOCALBASE}/lib/cmake/boxed-cpp/boxed-cpp-config.cmake:devel/box
 		${LOCALBASE}/share/cmake/Microsoft.GSL/Microsoft.GSLConfig.cmake:devel/microsoft-gsl \
 		${LOCALBASE}/lib/cmake/range-v3/range-v3-config.cmake:devel/range-v3 \
 		vulkan-headers>0:graphics/vulkan-headers
-LIB_DEPENDS=	libunicode.so:devel/libunicode-contour \
+LIB_DEPENDS=	libunicode_ucd.so:devel/libunicode-contour \
 		libyaml-cpp.so:devel/yaml-cpp \
 		libfreetype.so:print/freetype2 \
 		libharfbuzz.so:print/harfbuzz \
@@ -31,10 +31,10 @@ USES=		cmake:testing compiler desktop-file-utils gl gnome pkgconfig \
 USE_GITHUB=	yes
 GH_ACCOUNT=	contour-terminal
 
-USE_XORG=	xcb
 USE_GL=		opengl
 USE_GNOME=	cairo
 USE_QT=		base declarative multimedia speech tools:build
+USE_XORG=	xcb
 
 CMAKE_ON=		CONTOUR_INSTALL_TOOLS
 CMAKE_OFF=		CONTOUR_WITH_SYSTEMD \
