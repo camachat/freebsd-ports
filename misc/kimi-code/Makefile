@@ -1,5 +1,5 @@
 PORTNAME=	kimi-code
-DISTVERSION=	2.11.1
+DISTVERSION=	2.12.0
 CATEGORIES=	misc
 
 MAINTAINER=	joneum@FreeBSD.org
@@ -26,7 +26,7 @@ PLIST_FILES=	bin/kimi
 
 PACKAGE_NAME=	@moonshot-ai/kimi-code
 APPDIR=		${PREFIX}/lib/node_modules/${PACKAGE_NAME}
-BUNDLE=		${STAGEDIR}${APPDIR}/dist/main.mjs
+BUNDLE=		${STAGEDIR}${APPDIR}/dist/app.mjs
 
 FETCH_SCRIPT=	${PORTSDIR}/Tools/scripts/npmjs-fetch-with-dependencies.sh
 
