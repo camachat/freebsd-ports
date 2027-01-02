@@ -1,6 +1,5 @@
 PORTNAME=	pandoc
-DISTVERSION=	3.14
-PORTREVISION=	1
+DISTVERSION=	3.15
 CATEGORIES=	textproc haskell
 
 MAINTAINER=	haskell@FreeBSD.org
