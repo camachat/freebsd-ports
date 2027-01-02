@@ -1,6 +1,6 @@
 PORTNAME=	testoob
 PORTVERSION=	1.15
-PORTREVISION=	3
+PORTREVISION=	4
 CATEGORIES=	devel python
 MASTER_SITES=	SF \
 		PYPI
@@ -12,6 +12,9 @@ WWW=		https://github.com/testoob/testoob
 
 LICENSE=	APACHE20
 LICENSE_FILE=	${WRKSRC}/docs/LICENSE-2.0.txt
+
+DEPRECATED=	Python 2 code, fails to import on Python 3, dead upstream
+EXPIRATION_DATE=2027-02-28
 
 OPTIONS_DEFINE=	TWISTED
 TWISTED_DESC=	enable running in threads
