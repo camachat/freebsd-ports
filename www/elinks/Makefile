@@ -1,5 +1,6 @@
 PORTNAME=	elinks
 DISTVERSION=	0.20.1
+PORTREVISION=	1
 CATEGORIES=	www
 MASTER_SITES=	https://github.com/rkd77/${PORTNAME}/releases/download/v${DISTVERSION}/
 
@@ -14,7 +15,7 @@ BUILD_DEPENDS=	xmlto:textproc/xmlto
 LIB_DEPENDS=	libidn2.so:dns/libidn2
 
 USES=		bison:alias cpe gettext-runtime gmake iconv localbase:ldflags \
-		meson pkgconfig python:build shebangfix ssl tar:xz
+		meson pkgconfig shebangfix ssl tar:xz
 
 SHEBANG_FILES=	doc/tools/asciidoc/asciidoc.py doc/tools/help2xml \
 		src/protocol/ftp/test-ftp-parser
@@ -104,7 +105,8 @@ NOROOT_MESON_TRUE=	no-root
 PERL_USES=		perl5
 PERL_MESON_TRUE=	perl
 
-PYTHON_USES=		python:run
+PYTHON_USES=		python
+PYTHON_USES_OFF=	python:build
 PYTHON_MESON_TRUE=	python
 PYTHON_BINARY_ALIAS=	python=${PYTHON_CMD} python3=${PYTHON_CMD}
 
