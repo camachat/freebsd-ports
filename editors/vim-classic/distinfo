@@ -1,3 +1,5 @@
-TIMESTAMP = 1795209465
+TIMESTAMP = 1798891674
 SHA256 (vim-classic/vim-classic-v8.3.1.tar.gz) = 1d9baef8dab6751145b7c4460e85c0af1f4c432bf8ff03d8db13b977fca31e8c
 SIZE (vim-classic/vim-classic-v8.3.1.tar.gz) = 15098834
+SHA256 (vim-classic/4368c3ba39116f6768fb3ec58289a0d25b6807c7.patch) = 5a3ad1b8fe5482eb155f5e14c11b6318cb6fdeb66cefa25ce5b70c2ea68b64ff
+SIZE (vim-classic/4368c3ba39116f6768fb3ec58289a0d25b6807c7.patch) = 1522

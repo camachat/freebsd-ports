@@ -1,11 +1,14 @@
 PORTNAME=	vim-classic
 PORTVERSION=	8.3.1
 DISTVERSIONPREFIX=	v
-PORTREVISION=	1
+PORTREVISION=	2
 CATEGORIES=	editors
 MASTER_SITES=	https://git.sr.ht/~sircmpwn/vim-classic/archive/v${DISTVERSION}.tar.gz?dummy=/ \
 		https://mirror.sonologic.net/vim-classic/v${DISTVERSION}.tar.gz?dummy=/
 DIST_SUBDIR=	${PORTNAME}
+
+PATCH_SITES=	https://git.sr.ht/~sircmpwn/vim-classic/commit/
+PATCHFILES=	4368c3ba39116f6768fb3ec58289a0d25b6807c7.patch:-p1
 
 MAINTAINER=	kmartens@sonologic.se
 COMMENT=	Fork of Vim 8.x for long-term maintenance
