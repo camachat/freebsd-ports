@@ -1,6 +1,6 @@
 PORTNAME=	wordnet
 PORTVERSION=	2.0.1
-PORTREVISION=	2
+PORTREVISION=	3
 CATEGORIES=	textproc python
 MASTER_SITES=	SF/pywordnet/pywordnet/${PORTVERSION}:pywn \
 		http://wordnetcode.princeton.edu/${WN_VERSION}/:wn \
@@ -12,6 +12,9 @@ DISTFILES=	pywordnet-${PORTVERSION}.tar.gz:pywn \
 MAINTAINER=	ports@FreeBSD.org
 COMMENT=	Python Interface to WordNet
 WWW=		http://osteele.com/projects/pywordnet/
+
+DEPRECATED=	Python 2 code, fails to import on Python 3, use textproc/py-nltk instead
+EXPIRATION_DATE=2027-02-28
 
 USES=		dos2unix python
 USE_PYTHON=	distutils autoplist
